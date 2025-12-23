@@ -1,16 +1,28 @@
-// Importa o módulo Express (para criar o servidor)
+pimentel@spot-6ZLSQR3-N:~/myapi/node_modules$ ls
+accepts                  es-define-property  hasown             on-finished     side-channel
+body-parser              es-errors           http-errors        once            side-channel-list
+bytes                    es-object-atoms     iconv-lite         parseurl        side-channel-map
+call-bind-apply-helpers  escape-html         inherits           path-to-regexp  side-channel-weakmap
+call-bound               etag                ipaddr.js          proxy-addr      statuses
+content-disposition      express             is-promise         qs              toidentifier
+content-type             finalhandler        math-intrinsics    range-parser    type-is
+cookie                   forwarded           media-typer        raw-body        unpipe
+cookie-signature         fresh               merge-descriptors  router          vary
+debug                    function-bind       mime-db            safe-buffer     wrappy
+depd                     get-intrinsic       mime-types         safer-buffer
+dunder-proto             get-proto           ms                 send
+ee-first                 gopd                negotiator         serve-static
+encodeurl                has-symbols         object-inspect     setprototypeof
+pimentel@spot-6ZLSQR3-N:~/myapi/node_modules$
 const express = require('express');
 
-// Cria a aplicação Express
 const app = express();
 
-// Define a porta do servidor
+// Definir a porta do servidor
 const port = 8080;
 
-// Permite que o servidor entenda JSON no corpo das requisições
 app.use(express.json());
 
-// Nosso "banco de dados" fake (um array na memória)
 let items = [
   { id: 1, name: 'Item 1' },
   { id: 2, name: 'Item 2' }
@@ -20,12 +32,12 @@ let items = [
 // ROTAS DA API
 // ============================
 
-// 1️⃣ Rota GET - listar todos os itens
+//istar todos os itens
 app.get('/api/items', (req, res) => {
   res.json(items);
 });
 
-// 2️⃣ Rota GET - buscar um item específico pelo ID
+//buscar um item 
 app.get('/api/items/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const item = items.find(i => i.id === id);
@@ -37,7 +49,7 @@ app.get('/api/items/:id', (req, res) => {
   res.json(item);
 });
 
-// 3️⃣ Rota POST - criar um novo item
+//criar um novo item
 app.post('/api/items', (req, res) => {
   const newItem = {
     id: items.length + 1,
@@ -48,7 +60,7 @@ app.post('/api/items', (req, res) => {
   res.status(201).json(newItem);
 });
 
-// 4️⃣ Rota PUT - atualizar um item existente
+// atualizar um item existente
 app.put('/api/items/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const item = items.find(i => i.id === id);
@@ -61,7 +73,7 @@ app.put('/api/items/:id', (req, res) => {
   res.json(item);
 });
 
-// 5️⃣ Rota DELETE - deletar um item
+//deletar um item
 app.delete('/api/items/:id', (req, res) => {
   const id = parseInt(req.params.id);
   items = items.filter(i => i.id !== id);
